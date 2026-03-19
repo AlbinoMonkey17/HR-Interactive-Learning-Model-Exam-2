@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HRIR 3021 Study Tool</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+        .card {
+            width: 400px;
+            height: 200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>HRIR 3021 Exam 2 Study Tool</h1>
+
+<!-- Flashcards -->
+<h2>Flashcards</h2>
+<div class="card" onclick="flipCard()" id="flashcard">
+    Click to Start
+</div>
+<button onclick="nextCard()">Next</button>
+
+<!-- Quiz -->
+<h2>Quick Quiz</h2>
+<div id="quizBox">
+    <p id="question"></p>
+    <div id="answers"></div>
+</div>
+
+<script>
+const flashcards = [
+    {
+        q: "What is workforce planning?",
+        a: "The process of forecasting and managing labor supply and demand."
+    },
+    {
+        q: "Difference between recruiting and selection?",
+        a: "Recruiting attracts candidates; selection chooses the best one."
+    },
+    {
+        q: "What is reliability?",
+        a: "Consistency of a measurement tool."
+    },
+    {
+        q: "What is validity?",
+        a: "Accuracy of a measurement tool."
+    },
+    {
+        q: "What is ADDIE?",
+        a: "Analyze, Design, Develop, Implement, Evaluate."
+    },
+    {
+        q: "What is person-job fit?",
+        a: "Match between individual skills and job requirements."
+    },
+    {
+        q: "What is transfer of training?",
+        a: "Applying learned skills to the job."
+    }
+];
+
+let current = 0;
+let showingAnswer = false;
+
+function flipCard() {
+    const card = document.getElementById("flashcard");
+    if (!showingAnswer) {
+        card.innerText = flashcards[current].a;
+        showingAnswer = true;
+    } else {
+        card.innerText = flashcards[current].q;
+        showingAnswer = false;
+    }
+}
+
+function nextCard() {
+    current = (current + 1) % flashcards.length;
+    showingAnswer = false;
+    document.getElementById("flashcard").innerText = flashcards[current].q;
+}
+
+document.getElementById("flashcard").innerText = flashcards[0].q;
+
+// Quiz Section
+const quiz = [
+    {
+        question: "Which is a forecasting method?",
+        options: ["Regression analysis", "Training", "Interviewing"],
+        answer: "Regression analysis"
+    },
+    {
+        question: "What does validity measure?",
+        options: ["Consistency", "Accuracy", "Speed"],
+        answer: "Accuracy"
+    },
+    {
+        question: "ADDIE starts with?",
+        options: ["Analyze", "Design", "Evaluate"],
+        answer: "Analyze"
+    }
+];
+
+let qIndex = 0;
+
+function loadQuestion() {
+    const q = quiz[qIndex];
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(option);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    if (selected === quiz[qIndex].answer) {
+        alert("Correct!");
+    } else {
+        alert("Wrong!");
+    }
+    qIndex = (qIndex + 1) % quiz.length;
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
